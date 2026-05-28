@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mgrdata>
+    <!-- Форма интеграции обработчика в BILLmanager — параметры отображения в панели -->
+    <plugin name="pmollama">
+        <group>processing_module</group>
+        <author>Your Name</author>
+        <params>
+            <type name="localai"/>
+            <priority lang="ru">100</priority>
+            <priority lang="en">100</priority>
+        </params>
+    </plugin>
+
+    <!-- Форма настроек обработчика — параметры подключения к дедику -->
+    <metadata name="processing.edit.pmollama" type="form">
+        <form>
+            <page name="methodprops">
+                <field name="ssh_host">
+                    <input type="text" name="ssh_host" private="yes" required="yes"/>
+                </field>
+                <field name="ssh_user">
+                    <input type="text" name="ssh_user" private="yes" required="yes"/>
+                </field>
+                <field name="ssh_password">
+                    <input type="text" name="ssh_password" private="yes" required="yes"/>
+                </field>
+                <field name="base_port">
+                    <input type="text" name="base_port" private="yes" required="yes" check="int"/>
+                </field>
+                <field name="public_url">
+                    <input type="text" name="public_url" private="yes" required="yes" check="url"/>
+                </field>
+                <field name="gpu_mode">
+                    <select name="gpu_mode" />
+                </field>
+            </page>
+        </form>
+    </metadata>
+
+    <!-- Форма настроек тарифного плана — модели, которые автоматически скачиваются на контейнер -->
+    <metadata name="pricelist.pmollama.localai" type="form">
+        <form>
+            <field name="ollama_models">
+                <input type="text" name="ollama_models" private="yes"/>
+            </field>
+        </form>
+    </metadata>
+    <lang name="ru">
+        <messages name="plugin">
+            <msg name="desc_short_pmollama">LocalAI (Ollama)</msg>
+            <msg name="desc_full_pmollama">Развёртывание Ollama в Docker на выделенном GPU-сервере</msg>
+            <msg name="price_pmollama">Бесплатно</msg>
+        </messages>
+        <messages name="label_processing_modules">
+            <msg name="pmollama">LocalAI (Ollama)</msg>
+            <msg name="module_pmollama">LocalAI (Ollama)</msg>
+        </messages>
+        <messages name="processing.edit.pmollama">
+            <msg name="ssh_host">IP-адрес сервера</msg>
+            <msg name="ssh_user">Пользователь SSH</msg>
+            <msg name="ssh_password">Пароль SSH</msg>
+            <msg name="base_port">Базовый порт</msg>
+            <msg name="public_url">Публичный URL</msg>
+            <msg name="gpu_mode">Режим работы</msg>
+            <msg name="cpu">CPU (без GPU)</msg>
+            <msg name="gpu">GPU (CUDA + MPS)</msg>
+            <msg name="ollama_models">Модели для автозагрузки</msg>
+            <msg name="hint_ssh_host">IP-адрес выделенного сервера с GPU</msg>
+            <msg name="hint_ssh_user">Пользователь с правами на запуск Docker</msg>
+            <msg name="hint_ssh_password">Пароль или SSH-ключ</msg>
+            <msg name="hint_base_port">Начальный порт для контейнеров, например 11434. Каждый контейнер получает порт base_port + item_id</msg>
+            <msg name="hint_public_url">Базовый URL для доступа клиентов, например https://ai.example.com</msg>
+            <msg name="hint_gpu_mode">CPU — образ без CUDA, расчёт на процессоре. GPU — образ hwdsl2/ollama-server:cuda с пробросом GPU и ограничением доли через MPS (на хосте должен быть запущен nvidia-cuda-mps-control -d)</msg>
+            <msg name="hint_ollama_models">Модели, которые контейнер автоматически скачает при первом запуске. Список через запятую, например: llama3.2:3b,qwen2.5:7b. Применяется один раз при создании контейнера</msg>
+            <msg name="placeholder_ssh_host">192.168.1.100</msg>
+            <msg name="placeholder_public_url">https://ai.example.com</msg>
+        </messages>
+        <messages name="pricelist.pmollama">
+            <msg name="ollama_models">Модели для автозагрузки</msg>
+            <msg name="hint_ollama_models">Модели, которые контейнер автоматически скачает при первом запуске. Список через запятую, например: llama3.2:3b,qwen2.5:7b. Применяется один раз при создании контейнера</msg>
+		</messages>
+        <messages name="msgerror">
+            <msg name="msg_error_ssh_connect_error">Не удалось подключиться к серверу по SSH.</msg>
+            <msg name="msg_error_docker_not_found">Не установлен Docker на целевом устройстве.</msg>
+            <msg name="msg_error_gpu_not_found">Выбран режим GPU, но на сервере не найден GPU (nvidia-smi недоступен).</msg>
+            <msg name="msg_error_open_error">Не удалось запустить контейнер Ollama.</msg>
+            <msg name="msg_error_close_error">Не удалось остановить и удалить контейнер.</msg>
+            <msg name="msg_error_suspend_error">Не удалось приостановить контейнер.</msg>
+            <msg name="msg_error_resume_error">Не удалось возобновить контейнер.</msg>
+            <msg name="msg_error_set_param_error">Не удалось обновить параметры контейнера.</msg>
+            <msg name="msg_error_container_not_found">Контейнер не найден на сервере.</msg>
+        </messages>
+    </lang>
+
+    <lang name="en">
+        <messages name="plugin">
+            <msg name="desc_short_pmollama">LocalAI (Ollama)</msg>
+            <msg name="desc_full_pmollama">Deploy Ollama in Docker on a dedicated GPU server</msg>
+            <msg name="price_pmollama">Free</msg>
+        </messages>
+        <messages name="processing.edit.pmollama">
+            <msg name="ssh_host">Server IP address</msg>
+            <msg name="ssh_user">SSH user</msg>
+            <msg name="ssh_password">SSH password</msg>
+            <msg name="base_port">Base port</msg>
+            <msg name="public_url">Public URL</msg>
+            <msg name="gpu_mode">Operation mode</msg>
+            <msg name="cpu">CPU (no GPU)</msg>
+            <msg name="gpu">GPU (CUDA + MPS)</msg>
+            <msg name="ollama_models">Models to auto-pull</msg>
+            <msg name="hint_ssh_host">IP address of the dedicated GPU server</msg>
+            <msg name="hint_ssh_user">User with Docker run permissions</msg>
+            <msg name="hint_base_port">Starting port for containers, e.g. 11434. Each container gets base_port + item_id</msg>
+            <msg name="hint_public_url">Base URL for client access, e.g. https://ai.example.com</msg>
+            <msg name="hint_gpu_mode">CPU — image without CUDA, runs on the processor. GPU — hwdsl2/ollama-server:cuda image with GPU passthrough and per-container share limiting via MPS (the host must run nvidia-cuda-mps-control -d)</msg>
+            <msg name="hint_ollama_models">Models the container auto-pulls on first start. Comma-separated, e.g. llama3.2:3b,qwen2.5:7b. Applied once at container creation</msg>
+        </messages>
+    </lang>
+
+</mgrdata>
