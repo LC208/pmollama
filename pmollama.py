@@ -87,7 +87,7 @@ if __name__ == "__main__":
     if not _is_venv():
         real_dir = os.path.dirname(os.path.realpath(__file__))
         venv_py  = os.path.abspath(
-            os.path.join(real_dir, "..", "venv-pmollama", "bin", "python")
+            os.path.join(real_dir,"..", "src", "pmollama" ,"venv-pmollama", "bin", "python")
         )
         if os.path.isfile(venv_py) and os.access(venv_py, os.X_OK):
             os.execv(venv_py, [venv_py] + sys.argv)
